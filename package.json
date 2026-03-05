@@ -1,0 +1,28 @@
+{
+  "name": "goonab",
+  "displayName": "GOONAB",
+  "description": "GoJek Clone untuk Kabupaten Nabire",
+  "version": "1.0.0",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/goonab.git"
+  },
+  "keywords": [
+    "goonab",
+    "goojek",
+    "transportation",
+    "delivery",
+    "nabire",
+    "react",
+    "nodejs",
+    "express",
+    "mongodb"
+  ],
+  "author": "GOONAB Team",
+  "license": "MIT",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ]
+}

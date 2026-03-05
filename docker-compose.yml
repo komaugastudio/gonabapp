@@ -1,0 +1,66 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:5.0
+    container_name: goonab-mongodb
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: admin123
+      MONGO_INITDB_DATABASE: goonab
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - goonab-network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: goonab-backend
+    ports:
+      - "5000:5000"
+    environment:
+      NODE_ENV: production
+      MONGODB_URI: mongodb://admin:admin123@mongodb:27017/goonab
+      JWT_SECRET: ${JWT_SECRET:-your_super_secret_jwt_key_change_this}
+      PORT: 5000
+    depends_on:
+      - mongodb
+    networks:
+      - goonab-network
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: goonab-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      REACT_APP_API_URL: http://localhost:5000/api
+      REACT_APP_SOCKET_URL: http://localhost:5000
+    depends_on:
+      - backend
+    networks:
+      - goonab-network
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: goonab-redis
+    ports:
+      - "6379:6379"
+    networks:
+      - goonab-network
+    restart: unless-stopped
+
+volumes:
+  mongodb_data:
+
+networks:
+  goonab-network:
+    driver: bridge
